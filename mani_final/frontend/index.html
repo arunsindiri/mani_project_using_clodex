@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DPR Management System</title>
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <div class="bg-shape"></div>
+    <main class="container">
+      <header class="topbar">
+        <h1>DPR Management System</h1>
+        <div class="user-panel">
+          <span id="whoami"></span>
+          <button id="logoutBtn" class="btn ghost hidden">Logout</button>
+        </div>
+      </header>
+
+      <section id="authSection" class="card">
+        <h2>Login</h2>
+        <form id="loginForm" class="grid-form">
+          <input id="loginEmail" type="email" placeholder="Email" required />
+          <input id="loginPassword" type="password" placeholder="Password" required />
+          <button class="btn" type="submit">Login</button>
+        </form>
+
+        <h3>Create Account</h3>
+        <form id="registerForm" class="grid-form">
+          <input id="regName" type="text" placeholder="Full Name" required />
+          <input id="regEmail" type="email" placeholder="Email" required />
+          <input id="regPassword" type="password" placeholder="Password" required />
+          <select id="regRole" required>
+            <option value="supervisor">Supervisor</option>
+            <option value="manager">Manager</option>
+          </select>
+          <button class="btn" type="submit">Register</button>
+        </form>
+      </section>
+
+      <section id="supervisorSection" class="card hidden">
+        <h2>Supervisor: Submit DPR</h2>
+        <form id="dprForm" class="grid-form">
+          <input id="projectName" type="text" placeholder="Project Name" required />
+          <input id="siteName" type="text" placeholder="Site Name" required />
+          <input id="reportDate" type="date" required />
+          <select id="shift">
+            <option value="day">Day Shift</option>
+            <option value="night">Night Shift</option>
+          </select>
+
+          <textarea id="workJson" rows="4" placeholder='Work JSON: [{"activity":"Brickwork","planned":100,"actual":85,"unit":"sqft","remarks":"Delay due to curing"}]'></textarea>
+          <textarea id="manpowerJson" rows="4" placeholder='Manpower JSON: [{"trade":"Mason","count":12}]'></textarea>
+          <textarea id="materialsJson" rows="4" placeholder='Materials JSON: [{"name":"Cement","opening":50,"received":20,"consumed":30}]'></textarea>
+
+          <button class="btn" type="submit">Submit DPR</button>
+        </form>
+      </section>
+
+      <section id="managerSection" class="card hidden">
+        <h2>Manager Dashboard</h2>
+        <div id="summary" class="summary"></div>
+        <button id="refreshBtn" class="btn">Refresh</button>
+        <div id="reportList" class="report-list"></div>
+      </section>
+
+      <p id="toast" class="toast"></p>
+    </main>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/supervisor.js"></script>
+    <script src="./js/manager.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
